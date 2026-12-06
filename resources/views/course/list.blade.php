@@ -18,6 +18,9 @@
                         <th>Fee</th>
                         <th>Difficulty</th>
                         <th>Status</th>
+                        @if (auth()->user()?->role === 'admin')
+                            <th>Owner</th>
+                        @endif
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -36,6 +39,9 @@
                                     <span class="badge badge-danger">Inactive</span>
                                 @endif
                             </td>
+                            @if (auth()->user()?->role === 'admin')
+                                <td>{{ $course->user?->name ?? '—' }}</td>
+                            @endif
                             <td style="display:flex;gap:6px;flex-wrap:wrap;">
                                 <a href="{{ route('courses.show', $course) }}" class="btn btn-primary btn-sm">View</a>
                                 <a href="{{ route('courses.edit', $course) }}" class="btn btn-warning btn-sm">Edit</a>

@@ -12,6 +12,9 @@
     <div class="card">
         <ul class="detail-list">
             <li><strong>ID</strong> {{ $course->id }}</li>
+            @if ($course->user)
+                <li><strong>Owner</strong> {{ $course->user->name }}</li>
+            @endif
             <li><strong>Name</strong> {{ $course->name }}</li>
             <li><strong>Description</strong> {{ $course->description ?? '—' }}</li>
             <li><strong>Duration</strong> {{ $course->duration }} weeks</li>
