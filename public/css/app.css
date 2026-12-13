@@ -268,3 +268,61 @@ table tr:hover td     { background-color: #f9f9f9; }
 }
 .checkbox-group input[type="checkbox"] { width: auto; }
 .checkbox-group label { margin: 0; font-weight: 600; font-size: .88rem; color: #555; }
+
+/* ---- Search & Pagination (Workshop 5) ---- */
+.search-container {
+    margin-bottom: 16px;
+}
+
+.search-input {
+    width: 100%;
+    max-width: 360px;
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: .9rem;
+    background-color: #fff;
+    transition: border-color .2s;
+}
+
+.search-input:focus {
+    border-color: #2980b9;
+    outline: none;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.empty-state {
+    text-align: center;
+    color: #666;
+    padding: 20px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    gap: 12px;
+}
+
+.pagination-status {
+    font-size: .9rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}

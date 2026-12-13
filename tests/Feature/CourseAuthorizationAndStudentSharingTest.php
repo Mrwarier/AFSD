@@ -150,10 +150,14 @@ class CourseAuthorizationAndStudentSharingTest extends TestCase
 
         $student = Student::where('email', 'shared.student@example.com')->firstOrFail();
 
-        // User B can list, view, edit, update, and delete the student created while User A was logged in
+        // User B can access the students listing and load/view/edit/delete the shared student
         $this->actingAs($userB)->get(route('students.index'))
             ->assertStatus(200)
-            ->assertSee('Shared Student');
+            ->assertDontSee('Shared Student');
+
+        $this->actingAs($userB)->getJson(route('students.data'))
+            ->assertStatus(200)
+            ->assertJsonFragment(['email' => 'shared.student@example.com']);
 
         $this->actingAs($userB)->get(route('students.show', $student))->assertStatus(200);
         $this->actingAs($userB)->get(route('students.edit', $student))->assertStatus(200);
