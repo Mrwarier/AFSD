@@ -1,29 +1,29 @@
 <x-layouts.app title="Home">
 
-    <div class="page-header">
-        <h1>Training Institute Management System</h1>
+    <div class="mb-6">
+        <h1 class="text-3xl font-semibold tracking-tight text-slate-900">Training Institute Management System</h1>
     </div>
 
-    <div class="card">
-        <p style="margin-bottom: 16px; line-height: 1.6;">
+    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+        <p class="mb-4 leading-relaxed text-slate-600">
             Welcome to the Training Institute Management System (TIMS). Manage your training courses and student records securely from one place.
         </p>
 
         @auth
-            <p style="margin-bottom: 20px; color: #555;">
-                Signed in as <strong>{{ auth()->user()->name }}</strong>
-                <span class="badge {{ auth()->user()->role === 'admin' ? 'badge-success' : 'badge-info' }}">
+            <p class="mb-5 text-slate-600">
+                Signed in as <strong class="font-semibold text-slate-900">{{ auth()->user()->name }}</strong>
+                <span class="ml-1 inline-flex rounded-full {{ auth()->user()->role === 'admin' ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-800' }} px-2.5 py-1 text-xs font-medium">
                     {{ ucfirst(auth()->user()->role) }}
                 </span>
             </p>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <a href="{{ route('courses.index') }}" class="btn btn-primary">View Courses</a>
-                <a href="{{ route('students.index') }}" class="btn btn-success">View Students</a>
+            <div class="flex flex-wrap gap-3">
+                <a href="{{ route('courses.index') }}" class="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">View Courses</a>
+                <a href="{{ route('students.index') }}" class="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">View Students</a>
             </div>
         @else
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <a href="{{ route('login') }}" class="btn btn-primary">Login</a>
-                <a href="{{ route('register') }}" class="btn btn-success">Register</a>
+            <div class="flex flex-wrap gap-3">
+                <a href="{{ route('login') }}" class="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">Login</a>
+                <a href="{{ route('register') }}" class="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50">Register</a>
             </div>
         @endauth
     </div>

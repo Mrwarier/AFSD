@@ -15,28 +15,29 @@ window.TimsList = {
 
     buildActionsCell(baseUrl, recordId, csrfToken) {
         const actionsCell = document.createElement('td');
-        actionsCell.style.display = 'flex';
-        actionsCell.style.gap = '6px';
-        actionsCell.style.flexWrap = 'wrap';
+        actionsCell.className = 'whitespace-nowrap px-4 py-3.5';
+
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-2';
 
         const encodedId = encodeURIComponent(String(recordId));
 
         const viewLink = document.createElement('a');
         viewLink.href = `${baseUrl}/${encodedId}`;
-        viewLink.className = 'btn btn-primary btn-sm';
+        viewLink.className = 'inline-flex items-center justify-center rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-700';
         viewLink.textContent = 'View';
-        actionsCell.appendChild(viewLink);
+        actions.appendChild(viewLink);
 
         const editLink = document.createElement('a');
         editLink.href = `${baseUrl}/${encodedId}/edit`;
-        editLink.className = 'btn btn-warning btn-sm';
+        editLink.className = 'inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50';
         editLink.textContent = 'Edit';
-        actionsCell.appendChild(editLink);
+        actions.appendChild(editLink);
 
         const deleteForm = document.createElement('form');
         deleteForm.action = `${baseUrl}/${encodedId}`;
         deleteForm.method = 'POST';
-        deleteForm.className = 'inline-form';
+        deleteForm.className = 'inline-flex';
 
         const tokenInput = document.createElement('input');
         tokenInput.type = 'hidden';
@@ -52,7 +53,7 @@ window.TimsList = {
 
         const deleteButton = document.createElement('button');
         deleteButton.type = 'submit';
-        deleteButton.className = 'btn btn-danger btn-sm';
+        deleteButton.className = 'inline-flex items-center justify-center rounded-md bg-red-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-red-700';
         deleteButton.textContent = 'Delete';
         deleteButton.addEventListener('click', (event) => {
             if (!confirm('Are you sure you want to delete this record?')) {
@@ -61,7 +62,8 @@ window.TimsList = {
         });
         deleteForm.appendChild(deleteButton);
 
-        actionsCell.appendChild(deleteForm);
+        actions.appendChild(deleteForm);
+        actionsCell.appendChild(actions);
 
         return actionsCell;
     },

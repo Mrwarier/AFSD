@@ -41,12 +41,12 @@
 />
 
 {{-- Difficulty --}}
-<div class="form-group">
-    <label for="difficulty">Difficulty</label>
+<div class="space-y-1.5">
+    <label for="difficulty" class="block text-sm font-medium text-slate-700">Difficulty</label>
     <select
         id="difficulty"
         name="difficulty"
-        class="{{ $errors->has('difficulty') ? 'is-invalid' : '' }}"
+        class="form-select w-full rounded-md border bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:outline-none focus:ring-2 {{ $errors->has('difficulty') ? 'is-invalid border-red-500 focus:border-red-500 focus:ring-red-500/30' : 'border-slate-300 focus:border-blue-500 focus:ring-blue-500/30' }}"
         required
     >
         <option value="">-- Select difficulty --</option>
@@ -57,22 +57,23 @@
         @endforeach
     </select>
     @error('difficulty')
-        <span class="error">{{ $message }}</span>
+        <span class="block text-sm text-red-600">{{ $message }}</span>
     @enderror
 </div>
 
 {{-- Active status: hidden 0 + checkbox pattern so unchecked still posts false --}}
 <input type="hidden" name="is_active" value="0">
-<div class="checkbox-group">
+<div class="flex items-center gap-2">
     <input
         type="checkbox"
         id="is_active"
         name="is_active"
         value="1"
+        class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-2 focus:ring-blue-500"
         @checked((bool) old('is_active', $course->is_active ?? true))
     >
-    <label for="is_active">Active (visible to students)</label>
+    <label for="is_active" class="text-sm font-medium text-slate-700">Active (visible to students)</label>
 </div>
 @error('is_active')
-    <span class="error">{{ $message }}</span>
+    <span class="block text-sm text-red-600">{{ $message }}</span>
 @enderror

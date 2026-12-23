@@ -1,72 +1,79 @@
 <x-layouts.app title="Courses">
 
-    <div class="page-header">
-        <h1>Courses</h1>
-        <a href="{{ route('courses.create') }}" class="btn btn-success">+ Add Course</a>
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <h1 class="text-3xl font-semibold tracking-tight text-slate-900">Courses</h1>
+            <p class="mt-1 text-sm text-slate-600">Browse and manage the courses offered by your institute.</p>
+        </div>
+        <a href="{{ route('courses.create') }}" class="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">+ Add Course</a>
     </div>
 
-    <div class="search-container">
+    <div class="mb-4">
         <label for="course-search" class="sr-only">Search courses by name</label>
         <input
             type="search"
             id="course-search"
-            class="search-input"
+            class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 sm:max-w-md"
             placeholder="Search courses by name..."
             autocomplete="off"
         >
     </div>
 
-    <div id="course-search-error" class="alert alert-danger" style="display: none;" role="alert"></div>
+    <div id="course-search-error" class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" style="display: none;" role="alert"></div>
 
-    <div class="table-wrapper">
-        <table>
-            <thead>
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div class="overflow-x-auto">
+        <table class="min-w-[60rem] w-full border-collapse text-left text-sm">
+            <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
                 <tr>
-                    <th>#</th>
-                    <th>Name</th>
-                    <th>Duration</th>
-                    <th>Fee</th>
-                    <th>Difficulty</th>
-                    <th>Status</th>
+                    <th class="whitespace-nowrap px-4 py-3">#</th>
+                    <th class="whitespace-nowrap px-4 py-3">Name</th>
+                    <th class="whitespace-nowrap px-4 py-3">Duration</th>
+                    <th class="whitespace-nowrap px-4 py-3">Fee</th>
+                    <th class="whitespace-nowrap px-4 py-3">Difficulty</th>
+                    <th class="whitespace-nowrap px-4 py-3">Status</th>
                     @if (auth()->user()?->role === 'admin')
-                        <th>Owner</th>
+                        <th class="whitespace-nowrap px-4 py-3">Owner</th>
                     @endif
-                    <th>Actions</th>
+                    <th class="whitespace-nowrap px-4 py-3">Actions</th>
                 </tr>
             </thead>
-            <tbody id="course-results">
+            <tbody id="course-results" class="divide-y divide-slate-200 text-slate-700">
                 @forelse ($courses as $course)
-                    <tr>
-                        <td>{{ $course->id }}</td>
-                        <td>{{ $course->name }}</td>
-                        <td>{{ $course->duration }} weeks</td>
-                        <td>£{{ number_format($course->fee, 2) }}</td>
-                        <td>{{ $course->difficulty }}</td>
-                        <td>
+                    <tr class="transition-colors hover:bg-slate-50">
+                        <td class="whitespace-nowrap px-4 py-3.5">{{ $course->id }}</td>
+                        <td class="whitespace-nowrap px-4 py-3.5 font-medium text-slate-900">{{ $course->name }}</td>
+                        <td class="whitespace-nowrap px-4 py-3.5">{{ $course->duration }} weeks</td>
+                        <td class="whitespace-nowrap px-4 py-3.5">£{{ number_format($course->fee, 2) }}</td>
+                        <td class="whitespace-nowrap px-4 py-3.5">{{ $course->difficulty }}</td>
+                        <td class="whitespace-nowrap px-4 py-3.5">
                             @if ($course->is_active)
-                                <span class="badge badge-success">Active</span>
+                                <span class="inline-flex rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-medium text-emerald-800">Active</span>
                             @else
-                                <span class="badge badge-danger">Inactive</span>
+                                <span class="inline-flex rounded-full bg-red-100 px-2.5 py-1 text-xs font-medium text-red-800">Inactive</span>
                             @endif
                         </td>
                         @if (auth()->user()?->role === 'admin')
-                            <td>{{ $course->user?->name ?? '—' }}</td>
+                            <td class="whitespace-nowrap px-4 py-3.5">{{ $course->user?->name ?? '—' }}</td>
                         @endif
-                        <td style="display:flex;gap:6px;flex-wrap:wrap;">
-                            <a href="{{ route('courses.show', $course) }}" class="btn btn-primary btn-sm">View</a>
-                            <a href="{{ route('courses.edit', $course) }}" class="btn btn-warning btn-sm">Edit</a>
-                            <x-delete-form :action="route('courses.destroy', $course)" />
+                        <td class="whitespace-nowrap px-4 py-3.5">
+                            <div class="flex items-center gap-2">
+                                <a href="{{ route('courses.show', $course) }}" class="inline-flex items-center justify-center rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-700">View</a>
+                                <a href="{{ route('courses.edit', $course) }}" class="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50">Edit</a>
+                                <x-delete-form :action="route('courses.destroy', $course)" />
+                            </div>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="{{ auth()->user()?->role === 'admin' ? 8 : 7 }}" class="empty-state">
-                            No courses found. <a href="{{ route('courses.create') }}">Add the first one.</a>
+                        <td colspan="{{ auth()->user()?->role === 'admin' ? 8 : 7 }}" class="px-4 py-10 text-center text-slate-500">
+                            No courses found. <a href="{{ route('courses.create') }}" class="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-800">Add the first one.</a>
                         </td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
+        </div>
     </div>
 
     @push('scripts')
@@ -82,20 +89,25 @@
 
             function buildTableRow(course) {
                 const row = document.createElement('tr');
+                row.className = 'transition-colors hover:bg-slate-50';
 
                 const idCell = document.createElement('td');
+                idCell.className = 'whitespace-nowrap px-4 py-3.5';
                 idCell.textContent = String(course.id);
                 row.appendChild(idCell);
 
                 const nameCell = document.createElement('td');
+                nameCell.className = 'whitespace-nowrap px-4 py-3.5 font-medium text-slate-900';
                 nameCell.textContent = course.name ?? '';
                 row.appendChild(nameCell);
 
                 const durationCell = document.createElement('td');
+                durationCell.className = 'whitespace-nowrap px-4 py-3.5';
                 durationCell.textContent = `${course.duration ?? 0} weeks`;
                 row.appendChild(durationCell);
 
                 const feeCell = document.createElement('td');
+                feeCell.className = 'whitespace-nowrap px-4 py-3.5';
                 const formattedFee = Number(course.fee ?? 0).toLocaleString('en-GB', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2,
@@ -104,16 +116,18 @@
                 row.appendChild(feeCell);
 
                 const difficultyCell = document.createElement('td');
+                difficultyCell.className = 'whitespace-nowrap px-4 py-3.5';
                 difficultyCell.textContent = course.difficulty ?? '';
                 row.appendChild(difficultyCell);
 
                 const statusCell = document.createElement('td');
+                statusCell.className = 'whitespace-nowrap px-4 py-3.5';
                 const statusBadge = document.createElement('span');
                 if (course.is_active) {
-                    statusBadge.className = 'badge badge-success';
+                    statusBadge.className = 'inline-flex rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-medium text-emerald-800';
                     statusBadge.textContent = 'Active';
                 } else {
-                    statusBadge.className = 'badge badge-danger';
+                    statusBadge.className = 'inline-flex rounded-full bg-red-100 px-2.5 py-1 text-xs font-medium text-red-800';
                     statusBadge.textContent = 'Inactive';
                 }
                 statusCell.appendChild(statusBadge);
@@ -121,6 +135,7 @@
 
                 if (isCourseAdmin) {
                     const ownerCell = document.createElement('td');
+                    ownerCell.className = 'whitespace-nowrap px-4 py-3.5';
                     ownerCell.textContent = course.user?.name ?? '—';
                     row.appendChild(ownerCell);
                 }
@@ -174,7 +189,7 @@
                         const emptyRow = document.createElement('tr');
                         const emptyCell = document.createElement('td');
                         emptyCell.colSpan = courseColumnCount;
-                        emptyCell.className = 'empty-state';
+                        emptyCell.className = 'px-4 py-10 text-center text-slate-500';
                         emptyCell.textContent = 'No courses found.';
                         emptyRow.appendChild(emptyCell);
                         resultsBody.appendChild(emptyRow);
