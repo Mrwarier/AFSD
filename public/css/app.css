@@ -35,27 +35,35 @@ body {
 
 .navbar-nav {
     display: flex;
+    align-items: center;
     gap: 8px;
     list-style: none;
 }
 
-.navbar-nav a {
+.navbar-nav a,
+.navbar-logout-btn {
     color: #bdc3c7;
     text-decoration: none;
     padding: 8px 14px;
     border-radius: 4px;
     transition: background .2s, color .2s;
     font-size: .9rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
 }
 
 .navbar-nav a:hover,
-.navbar-nav a.active {
+.navbar-nav a.active,
+.navbar-logout-btn:hover {
     background-color: #3d5166;
     color: #fff;
 }
 
 /* ---- Container ---- */
 .container {
+    width: 100%;
     max-width: 960px;
     margin: 32px auto;
     padding: 0 16px;
@@ -227,6 +235,29 @@ table tr:hover td     { background-color: #f9f9f9; }
 }
 .badge-success { background-color: #d5f5e3; color: #1e8449; }
 .badge-danger  { background-color: #fadbd8; color: #922b21; }
+.badge-info    { background-color: #d6eaf8; color: #1a5276; }
+
+/* ---- Auth pages ---- */
+.auth-container {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.auth-footer-link {
+    margin-top: 16px;
+    font-size: .88rem;
+    color: #555;
+}
+
+.auth-footer-link a {
+    color: #2980b9;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-footer-link a:hover {
+    text-decoration: underline;
+}
 
 /* ---- Checkbox row ---- */
 .checkbox-group {
@@ -237,3 +268,61 @@ table tr:hover td     { background-color: #f9f9f9; }
 }
 .checkbox-group input[type="checkbox"] { width: auto; }
 .checkbox-group label { margin: 0; font-weight: 600; font-size: .88rem; color: #555; }
+
+/* ---- Search & Pagination (Workshop 5) ---- */
+.search-container {
+    margin-bottom: 16px;
+}
+
+.search-input {
+    width: 100%;
+    max-width: 360px;
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: .9rem;
+    background-color: #fff;
+    transition: border-color .2s;
+}
+
+.search-input:focus {
+    border-color: #2980b9;
+    outline: none;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.empty-state {
+    text-align: center;
+    color: #666;
+    padding: 20px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    gap: 12px;
+}
+
+.pagination-status {
+    font-size: .9rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
